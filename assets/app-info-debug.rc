@@ -1,0 +1,22 @@
+1 VERSIONINFO
+FILEVERSION     1,0,0,10
+PRODUCTVERSION  1,0,0,10
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080904E4"
+    BEGIN
+      VALUE "FileDescription", "An infinite minesweeper application"
+      VALUE "FileVersion", "1.0"
+      VALUE "InternalName", "minesweeper"
+      VALUE "LegalCopyright", "C0deKiwi"
+      VALUE "OriginalFilename", "minesweeper-debug.exe"
+      VALUE "ProductName", "C0deKiwi's infinite minesweeper | Debugging version"
+      VALUE "ProductVersion", "1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x809, 1252
+  END
+END
