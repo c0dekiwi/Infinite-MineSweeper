@@ -61,7 +61,7 @@ void chunk_generate_mines(Chunk *chunk) {
 	if (!chunk) return;
 
 	// Use a unique seed for each chunk
-	srand(chunk->grid->seed | chunk->x | chunk->y);
+	srand(chunk->grid->seed ^ (chunk->x * 2) ^ (chunk->y * 2 + 1));
 	// Shuffle positions with Fisher-Yates shuffle algorithm https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
 	// TODO: find a way to make this more efficient
 	for (i = 0; i < CHUNK_SIZE*CHUNK_SIZE; i++)
