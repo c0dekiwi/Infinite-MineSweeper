@@ -1,3 +1,5 @@
+.DEFAULT_GOAL:=all
+
 ASSETS_COMMON= \
 	assets/app-icon/app-icon.o
 
@@ -7,21 +9,16 @@ ASSETS_DEBUG=$(ASSETS_COMMON) \
 ASSETS_RELEASE=$(ASSETS_COMMON) \
 	assets/app-info.o
 
-FLAGS_DEBUG= -ggdb -DDEBUG -Wall -Wextra -std=c11
-FLAGS_RELEASE= -O3 -Wall -Wextra -std=c11 -mwindows
+CFLAGS=-Wall -Wextra -std=c11
+RFLAGS=$(CFLAGS) -O3
+DFLAGS=$(CFLAGS) -ggdb -D DEBUG
 
-PROGRAM_NAME_DEBUG=minesweeper-debug
-PROGRAM_NAME_RELEASE=minesweeper
+RPROGRAM_NAME=minesweeper
+DPROGRAM_NAME=$(RPROGRAM_NAME)-debug
 
-INCLUDE_PATHS= \
-	-Iraylib-5.5/src
+INCLUDE_PATHS=-Iraylib-5.5/src
 
-LIBS= \
-	-L./raylib-5.5/src \
-		-lraylib \
-	-lopengl32 \
-	-lgdi32 \
-	-lwinmm
+LIBS=-L./raylib-5.5/src -lraylib
 
 SRCS= \
 	main.c \
@@ -31,19 +28,40 @@ SRCS= \
 	chunk.c \
 	cell.c
 
-debug: app-info-debug raylib $(SRCS) minesweeper.h
-	gcc $(FLAGS_DEBUG) $(SRCS) -o $(PROGRAM_NAME_DEBUG) $(ASSETS_DEBUG) $(LIBS) $(INCLUDE_PATHS)
+#TODO: link libs for target linux
+ifeq ($(OS),Windows_NT)
+	LIBS += -lopengl32 -lgdi32 -lwinmm
+	RFLAGS += -mwindows
+	CFLAGS += -D TARGET_WIN32
+else
+	UNAME_S := $(shell uname -s)
+	ifeq ($(UNAME_S),Linux)
+		CFLAGS += -D TARGET_LINUX
+	endif
+	ifeq ($(UNAME_S),Darwin)
+		LIBS += \
+			-framework CoreVideo \
+			-framework IOKit \
+			-framework Cocoa \
+			-framework GLUT \
+			-framework OpenGL
+		CFLAGS += -D TARGET_OSX
+	endif
+endif
 
-release: app-info raylib $(SRCS) minesweeper.h
-	gcc $(FLAGS_RELEASE) $(SRCS) -o $(PROGRAM_NAME_RELEASE) $(ASSETS_RELEASE) $(LIBS) $(INCLUDE_PATHS)
+$(DPROGRAM_NAME): raylib app-info-debug $(SRCS) minesweeper.h
+	$(CC) $(DFLAGS) $(SRCS) -o $(DPROGRAM_NAME) $(ASSETS_DEBUG) $(LIBS) $(INCLUDE_PATHS)
+$(RPROGRAM_NAME): raylib app-info $(SRCS) minesweeper.h
+	$(CC) $(RFLAGS) $(SRCS) -o $(RPROGRAM_NAME) $(ASSETS_RELEASE) $(LIBS) $(INCLUDE_PATHS)
 
-all: app-info-debug app-info raylib $(SRCS) minesweeper.h
-	$(MAKE) debug
-	$(MAKE) release
+debug: $(DPROGRAM_NAME)
 
-raylib: raylib-5.5/src/libraylib.a
+release: $(RPROGRAM_NAME)
+
+raylib:
 	make -s -C raylib-5.5/src
 
+#TODO: Port the compilation of the app icon and info to work on MacOS and Linux
 app-info: icon
 	windres -i assets/app-info.rc -o assets/app-info.o
 
@@ -52,3 +70,5 @@ app-info-debug: icon
 
 icon:
 	windres -i assets/app-icon/app-icon.rc -o assets/app-icon/app-icon.o
+
+all: debug release
