@@ -131,7 +131,6 @@ typedef struct Chunks {
 typedef struct Game {
 	GameState state;
 	Vector2   mouse_pos;
-	Vector2   mouse_delta;
 	int       cellview_size;
 	int       chunkview_size;
 	Camera2D  camera;

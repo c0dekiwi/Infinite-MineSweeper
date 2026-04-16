@@ -43,7 +43,6 @@ void game_update(Game *game, float delta_time) {
 	(void)delta_time;
 
 	game->mouse_pos = GetMousePosition();
-	game->mouse_delta = GetMouseDelta();
 
 	game->camera.target.x += (WINDOW_WIDTH  / 2 / game->camera.zoom);
 	game->camera.target.y += (WINDOW_HEIGHT / 2 / game->camera.zoom);
@@ -64,6 +63,7 @@ void game_control_gameplay(Game *game, float delta_time) {
 	int32_t cell_x;
 	int32_t cell_y;
 	Chunk  *current_chunk;
+	Vector2 mouse_delta;
 
 	chunk_index_x = (int32_t)(game->mouse_pos.x + game->camera.target.x * game->camera.zoom) / (int32_t)(game->chunkview_size * game->camera.zoom) - (game->mouse_pos.x + game->camera.target.x * game->camera.zoom < 0);
 	chunk_index_y = (int32_t)(game->mouse_pos.y + game->camera.target.y * game->camera.zoom) / (int32_t)(game->chunkview_size * game->camera.zoom) - (game->mouse_pos.y + game->camera.target.y * game->camera.zoom < 0);
@@ -87,9 +87,10 @@ void game_control_gameplay(Game *game, float delta_time) {
 	}
 
 	if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-		if ((int)game->mouse_delta.x || (int)game->mouse_delta.y) game->camera_moved = true;
-		game->camera.target.y -= game->mouse_delta.y / game->camera.zoom;
-		game->camera.target.x -= game->mouse_delta.x / game->camera.zoom;
+		mouse_delta = GetMouseDelta();
+		if ((int)mouse_delta.x || (int)mouse_delta.y) game->camera_moved = true;
+		game->camera.target.y -= mouse_delta.y / game->camera.zoom;
+		game->camera.target.x -= mouse_delta.x / game->camera.zoom;
 	}
 
 	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
