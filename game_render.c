@@ -24,7 +24,7 @@ void game_render_debug_hud(Game *game, float delta_time) {
 	cell_x        = (cell_x + CHUNK_SIZE) % CHUNK_SIZE;
 	cell_y        = (cell_y + CHUNK_SIZE) % CHUNK_SIZE;
 
-	sprintf_s(buf, 500, "Chunk [% 2d,% 2d][% 4d,% 4d] at [%d,%d] | Zoom [%f] | DT [%f]",
+	snprintf(buf, 500, "Chunk [% 2d,% 2d][% 4d,% 4d] at [%d,%d] | Zoom [%f] | DT [%f]",
 		chunk_index_x, chunk_index_y, chunk_world_x, chunk_world_y, cell_x, cell_y, game->camera.zoom, delta_time
 	);
 
