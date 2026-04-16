@@ -36,13 +36,14 @@ ifeq ($(OS),Windows_NT)
 	ASSETS_COMMON += assets/app-icon/app-icon.o
 	ASSETS_DEBUG += assets/app-info-debug.o
 	ASSETS_RELEASE += assets/app-info.o
-	
+
 	APP_ICON += win-icon
 	APP_INFO_RELEASE += win-app-info-release
 	APP_INFO_DEBUG += win-app-info-debug
 else
 	UNAME_S := $(shell uname -s)
 	ifeq ($(UNAME_S),Linux)
+		LIBS += -lm
 		CFLAGS += -D TARGET_LINUX
 	endif
 	ifeq ($(UNAME_S),Darwin)
