@@ -11,9 +11,11 @@ Things I used to build this project:
     - compiler: `gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)`
     - build tool: `GNU Make 4.3 Built for x86_64-pc-linux-gnu`
 ##
-- `make debug` to build with debug informations
-- `make release` to build in release distributable mode
-- `make` to build both
+`make debug` to build with debug informations
+<br>
+`make release` to build in release distributable mode
+<br>
+`make` to build both
 
 # Raylib
 The raylib implementation was not modified in any way.
