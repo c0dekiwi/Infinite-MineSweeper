@@ -12,6 +12,7 @@ int main(void)
 	game_init(&game);
 
 	SetConfigFlags(FLAG_MSAA_4X_HINT);
+	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 	InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "C0deKiwi's infinite minesweeper");
 	SetTargetFPS(120);
 

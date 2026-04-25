@@ -100,7 +100,7 @@ typedef enum Cell {
 	CELL_QUEUED      = 0x10,
 	CELL_REVEALED    = 0x20,
 	CELL_FLAGGED     = 0x40,
-	CELL_UNREACHABLE = 0x80,
+	CELL_UNREACHABLE = 0x80, // TODO: Make this REACHABLE flag for cells that are reachable from the revealed space. 0 will then become a valid error return to replace what I used UNREACHABLE for.
 } Cell;
 
 typedef enum GameState {
@@ -131,8 +131,8 @@ typedef struct Chunks {
 typedef struct Game {
 	GameState state;
 	Vector2   mouse_pos;
-	int       cellview_size;
-	int       chunkview_size;
+	int32_t   cellview_size;
+	int32_t   chunkview_size;
 	Camera2D  camera;
 	bool      camera_moved;
 	Chunks   *chunks;
