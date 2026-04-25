@@ -1,0 +1,10 @@
+# This is a desktop entry file for Linux
+# Not all linux versions support desktop entries
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Name=Infinite Minesweeper
+Comment=An infinite version of the classical microsoft minesweeper game
+Exec=/path/to/exec
+Icon=/path/to/icon.svg
