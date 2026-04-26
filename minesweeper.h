@@ -47,17 +47,20 @@ void game_close                    (Game *game);
 void game_reset                    (Game *game);
 void game_update                   (Game *game, float delta_time);
 
+void game_control_global           (Game *game, float delta_time);
 void game_control_gameplay         (Game *game, float delta_time);
 void game_control_game_lost        (Game *game, float delta_time);
+void game_control_game_menu        (Game *game, float delta_time);
 
 // GOTO: game_render.c
 #ifdef DEBUG
-void game_render_debug_hud         (Game *game, float delta_time);
+    void game_render_debug_hud     (Game *game, float delta_time);
 #else  // DEBUG
-#define game_render_debug_hud(...)
+    #define game_render_debug_hud(...)
 #endif // DEBUG
 void game_render_running           (Game *game);
 void game_render_game_lost         (Game *game);
+void game_render_game_menu         (Game *game);
 
 // GOTO: chunks.c
 Chunk *chunks_get_chunk            (Chunks *chunks, int32_t x, int32_t y);
@@ -71,9 +74,9 @@ void   chunk_reset                 (Chunk *chunk);
 void   chunk_generate_mines        (Chunk *chunk);
 void   chunk_numerate_cells        (Chunk *chunk);
 #ifdef DEBUG
-void   chunk_log                   (Chunk *chunk);
+    void   chunk_log               (Chunk *chunk);
 #else  // DEBUG
-#define chunk_log(...)
+    #define chunk_log(...)
 #endif // DEBUG
 
 // GOTO: cell.c
@@ -106,6 +109,7 @@ typedef enum Cell {
 typedef enum GameState {
 	GAME_RUNNING,
 	GAME_LOST,
+	GAME_MENU
 } GameState;
 
 typedef struct Chunk {
@@ -116,7 +120,7 @@ typedef struct Chunk {
 	bool     win;
 	bool     enumerated;
 	Chunks  *grid;
-	Chunk   *neighbors[9]; // [0] may be self as a quirky side effect of implementation, behavior is otherwise undefined
+	Chunk   *neighbors[9]; // [0] is self
 	Cell     cells[CHUNK_SIZE*CHUNK_SIZE];
 } Chunk;
 

@@ -3,7 +3,7 @@
 #include "minesweeper.h"
 
 void game_init(Game *game) {
-	game->state = GAME_RUNNING;
+	game->state = GAME_MENU;
 
 	game->cellview_size  = 50;
 	game->chunkview_size = game->cellview_size * CHUNK_SIZE;
@@ -37,6 +37,7 @@ void game_close(Game *game) {
 void game_reset(Game *game) {
 	game_close(game);
 	game_init(game);
+	game->state = GAME_RUNNING;
 }
 
 void game_update(Game *game, float delta_time) {
@@ -51,6 +52,13 @@ void game_update(Game *game, float delta_time) {
 	else if (game->camera.zoom < 0.1f) game->camera.zoom = 0.1f;
 	game->camera.target.x -= (WINDOW_WIDTH  / 2 / game->camera.zoom);
 	game->camera.target.y -= (WINDOW_HEIGHT / 2 / game->camera.zoom);
+}
+
+void game_control_global(Game *game, float delta_time) {
+	(void)delta_time;
+
+	if (IsKeyPressed(KEY_M))
+		game->state = GAME_MENU;
 }
 
 void game_control_gameplay(Game *game, float delta_time) {
@@ -114,7 +122,7 @@ void game_control_gameplay(Game *game, float delta_time) {
 		chunk_log(current_chunk);
 	if (IsKeyPressed(KEY_R))
 		game_reset(game);
-	if (IsKeyPressed(KEY_M))
+	if (IsKeyPressed(KEY_B))
 		chunk_reset(current_chunk);
 	if (IsKeyPressed(KEY_N)) {
 		chunk_numerate_cells(current_chunk);
@@ -127,6 +135,13 @@ void game_control_game_lost(Game *game, float delta_time) {
 
 	if (IsKeyPressed(KEY_R))
 		game_reset(game);
+}
+
+void game_control_game_menu(Game *game, float delta_time) {
+	(void)delta_time;
+
+	if (IsKeyPressed(KEY_S))
+		game->state = GAME_RUNNING;
 }
 
 #endif // ___GAME_c___

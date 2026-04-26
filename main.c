@@ -31,7 +31,12 @@ int main(void)
 				game_control_game_lost(&game, dt);
 				game_render_game_lost (&game);
 			} break;
+			case GAME_MENU: {
+				game_control_game_menu(&game, dt);
+				game_render_game_menu (&game);
+			} break;
 		}
+		game_control_global(&game, dt);
 		game_render_debug_hud(&game, dt);
 
 		EndDrawing();
