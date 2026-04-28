@@ -1,11 +1,6 @@
 // #define MINESWEEPER_IMPLEMENTATION
 #include "minesweeper.h"
 
-// #include "chunks.c"
-// #include "chunk.c"
-// #include "cell.c"
-// #include "game.c"
-
 int main(void)
 {
 	Game game = {0};
@@ -13,10 +8,10 @@ int main(void)
 
 	SetConfigFlags(FLAG_MSAA_4X_HINT);
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-	InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "C0deKiwi's infinite minesweeper");
+	InitWindow(game.window.x, game.window.y, "C0deKiwi's infinite minesweeper");
 	SetTargetFPS(120);
 
-	while (!WindowShouldClose()) {
+	while (!WindowShouldClose() && game.state != GAME_QUIT) {
 		BeginDrawing();
 		ClearBackground((Color){ 42, 42, 42, 255 });
 		float dt = GetFrameTime();
@@ -31,10 +26,10 @@ int main(void)
 				game_control_game_lost(&game, dt);
 				game_render_game_lost (&game);
 			} break;
-			case GAME_MENU: {
-				game_control_game_menu(&game, dt);
-				game_render_game_menu (&game);
+			case GAME_MAIN_MENU: {
+				game_main_menu(&game);
 			} break;
+			default: break;
 		}
 		game_control_global(&game, dt);
 		game_render_debug_hud(&game, dt);

@@ -23,6 +23,7 @@ SRCS= \
 	main.c \
 	game.c \
 	game_render.c \
+	game_main_menu.c \
 	chunks.c \
 	chunk.c \
 	cell.c

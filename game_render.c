@@ -132,31 +132,14 @@ void game_render_game_lost(Game *game) {
 	game_render_running(game);
 	rect = (Rectangle){
 		.x = 0, .y = 0,
-		.width =  WINDOW_WIDTH ,
-		.height = WINDOW_HEIGHT,
+		.width =  game->window.x,
+		.height = game->window.y,
 	};
 	DrawRectangleRec(rect, (Color){ .r = 120, .g = 120, .b = 120, .a = 120 });
 	text_size = MeasureText("Game Over", 69);
-	DrawText("Game Over", WINDOW_WIDTH / 2 - text_size / 2, WINDOW_HEIGHT / 2 - 69, 69, RED);
+	DrawText("Game Over", game->window.x / 2 - text_size / 2, game->window.y / 2 - 69, 69, RED);
 	text_size = MeasureText("Press [R] to retry", 20);
-	DrawText("Press [R] to retry", WINDOW_WIDTH / 2 - text_size / 2, WINDOW_HEIGHT / 2, 20, WHITE);
-}
-
-void game_render_game_menu(Game *game) {
-	Rectangle rect;
-	int       text_size;
-
-	game_render_running(game);
-	rect = (Rectangle){
-		.x = 0, .y = 0,
-		.width =  WINDOW_WIDTH ,
-		.height = WINDOW_HEIGHT,
-	};
-	DrawRectangleRec(rect, (Color){ .r = 120, .g = 120, .b = 120, .a = 120 });
-	text_size = MeasureText("Infinite Minesweeper", 69);
-	DrawText("Infinite Minesweeper", WINDOW_WIDTH / 2 - text_size / 2, WINDOW_HEIGHT / 2 - 69, 69, GREEN);
-	text_size = MeasureText("Press [S] to start", 20);
-	DrawText("Press [S] to start", WINDOW_WIDTH / 2 - text_size / 2, WINDOW_HEIGHT / 2, 20, WHITE);
+	DrawText("Press [R] to retry", game->window.x / 2 - text_size / 2, game->window.y / 2, 20, WHITE);
 }
 
 #endif // ___GAME_RENDER_c___

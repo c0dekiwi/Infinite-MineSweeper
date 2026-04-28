@@ -3,15 +3,16 @@
 #include "minesweeper.h"
 
 void game_init(Game *game) {
-	game->state = GAME_MENU;
+	game->state = GAME_MAIN_MENU;
 
 	game->cellview_size  = 50;
 	game->chunkview_size = game->cellview_size * CHUNK_SIZE;
 
+	game->window = (Vector2) { .x = WINDOW_WIDTH, .y = WINDOW_HEIGHT };
 	game->camera = (Camera2D){
 		.target = {
-			.x = 0 - (WINDOW_WIDTH  / 2 - game->chunkview_size / 2),
-			.y = 0 - (WINDOW_HEIGHT / 2 - game->chunkview_size / 2),
+			.x = -(game->window.x / 2 - game->chunkview_size / 2),
+			.y = -(game->window.y / 2 - game->chunkview_size / 2),
 		},
 		.zoom = 1.f, .rotation = 0.f, .offset = { .x = 0, .y = 0 }
 	};
@@ -45,20 +46,22 @@ void game_update(Game *game, float delta_time) {
 
 	game->mouse_pos = GetMousePosition();
 
-	game->camera.target.x += (WINDOW_WIDTH  / 2 / game->camera.zoom);
-	game->camera.target.y += (WINDOW_HEIGHT / 2 / game->camera.zoom);
+	game->window = (Vector2) { GetScreenWidth(), GetScreenHeight() };
+
+	game->camera.target.x += (game->window.x / 2 / game->camera.zoom);
+	game->camera.target.y += (game->window.y / 2 / game->camera.zoom);
 	game->camera.zoom += (float)GetMouseWheelMove()*0.1f;
 	if      (game->camera.zoom > 3.0f) game->camera.zoom = 3.0f;
 	else if (game->camera.zoom < 0.1f) game->camera.zoom = 0.1f;
-	game->camera.target.x -= (WINDOW_WIDTH  / 2 / game->camera.zoom);
-	game->camera.target.y -= (WINDOW_HEIGHT / 2 / game->camera.zoom);
+	game->camera.target.x -= (game->window.x / 2 / game->camera.zoom);
+	game->camera.target.y -= (game->window.y / 2 / game->camera.zoom);
 }
 
 void game_control_global(Game *game, float delta_time) {
 	(void)delta_time;
 
 	if (IsKeyPressed(KEY_M))
-		game->state = GAME_MENU;
+		game->state = GAME_MAIN_MENU;
 }
 
 void game_control_gameplay(Game *game, float delta_time) {
@@ -135,13 +138,6 @@ void game_control_game_lost(Game *game, float delta_time) {
 
 	if (IsKeyPressed(KEY_R))
 		game_reset(game);
-}
-
-void game_control_game_menu(Game *game, float delta_time) {
-	(void)delta_time;
-
-	if (IsKeyPressed(KEY_S))
-		game->state = GAME_RUNNING;
 }
 
 #endif // ___GAME_c___

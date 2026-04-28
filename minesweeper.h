@@ -50,7 +50,6 @@ void game_update                   (Game *game, float delta_time);
 void game_control_global           (Game *game, float delta_time);
 void game_control_gameplay         (Game *game, float delta_time);
 void game_control_game_lost        (Game *game, float delta_time);
-void game_control_game_menu        (Game *game, float delta_time);
 
 // GOTO: game_render.c
 #ifdef DEBUG
@@ -60,7 +59,8 @@ void game_control_game_menu        (Game *game, float delta_time);
 #endif // DEBUG
 void game_render_running           (Game *game);
 void game_render_game_lost         (Game *game);
-void game_render_game_menu         (Game *game);
+
+void game_main_menu                (Game *game);
 
 // GOTO: chunks.c
 Chunk *chunks_get_chunk            (Chunks *chunks, int32_t x, int32_t y);
@@ -107,9 +107,10 @@ typedef enum Cell {
 } Cell;
 
 typedef enum GameState {
+	GAME_QUIT,
 	GAME_RUNNING,
 	GAME_LOST,
-	GAME_MENU
+	GAME_MAIN_MENU
 } GameState;
 
 typedef struct Chunk {
@@ -137,6 +138,7 @@ typedef struct Game {
 	Vector2   mouse_pos;
 	int32_t   cellview_size;
 	int32_t   chunkview_size;
+	Vector2   window;
 	Camera2D  camera;
 	bool      camera_moved;
 	Chunks   *chunks;
