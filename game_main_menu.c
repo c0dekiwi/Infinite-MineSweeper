@@ -57,26 +57,26 @@ static bool button_render(Button *button, Vector2 mouse_pos, Vector2 offset) {
 		.cnt_color = (button_CNT_COLOR) \
 	}
 
-#define BUTTON_RENDER_TOP_LEFT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = 0 }))
-#define BUTTON_HOVER_TOP_LEFT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = 0 }))
-#define BUTTON_RENDER_TOP_CENTER(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = 0 }))
-#define BUTTON_HOVER_TOP_CENTER(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = 0 }))
-#define BUTTON_RENDER_TOP_RIGHT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = 0 }))
-#define BUTTON_HOVER_TOP_RIGHT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = 0 }))
+#define BUTTON_RENDER_TOP_LEFT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = 0 })))
+#define BUTTON_HOVER_TOP_LEFT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = 0 })))
+#define BUTTON_RENDER_TOP_CENTER(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = 0 })))
+#define BUTTON_HOVER_TOP_CENTER(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = 0 })))
+#define BUTTON_RENDER_TOP_RIGHT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = 0 })))
+#define BUTTON_HOVER_TOP_RIGHT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = 0 })))
 
-#define BUTTON_RENDER_CENTER_LEFT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height / 2 }))
-#define BUTTON_HOVER_CENTER_LEFT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height / 2 }))
-#define BUTTON_RENDER_CENTER_CENTER(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height / 2 }))
-#define BUTTON_HOVER_CENTER_CENTER(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height / 2 }))
-#define BUTTON_RENDER_CENTER_RIGHT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height / 2 }))
-#define BUTTON_HOVER_CENTER_RIGHT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height / 2 }))
+#define BUTTON_RENDER_CENTER_LEFT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height / 2 })))
+#define BUTTON_HOVER_CENTER_LEFT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height / 2 })))
+#define BUTTON_RENDER_CENTER_CENTER(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height / 2 })))
+#define BUTTON_HOVER_CENTER_CENTER(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height / 2 })))
+#define BUTTON_RENDER_CENTER_RIGHT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height / 2 })))
+#define BUTTON_HOVER_CENTER_RIGHT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height / 2 })))
 
-#define BUTTON_RENDER_BOTTOM_LEFT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height }))
-#define BUTTON_HOVER_BOTTOM_LEFT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height }))
-#define BUTTON_RENDER_BOTTOM_CENTER(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height }))
-#define BUTTON_HOVER_BOTTOM_CENTER(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height }))
-#define BUTTON_RENDER_BOTTOM_RIGHT(button, mouse_pos) button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height }))
-#define BUTTON_HOVER_BOTTOM_RIGHT(button, mouse_pos) button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height }))
+#define BUTTON_RENDER_BOTTOM_LEFT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height })))
+#define BUTTON_HOVER_BOTTOM_LEFT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = 0, .y = (button)->box.height })))
+#define BUTTON_RENDER_BOTTOM_CENTER(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height })))
+#define BUTTON_HOVER_BOTTOM_CENTER(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width / 2, .y = (button)->box.height })))
+#define BUTTON_RENDER_BOTTOM_RIGHT(button, mouse_pos) (button_render((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height })))
+#define BUTTON_HOVER_BOTTOM_RIGHT(button, mouse_pos) (button_hover((button), (mouse_pos), ((Vector2) { .x = (button)->box.width, .y = (button)->box.height })))
 
 void game_main_menu(Game *game) {
 	render_text_centered("Infinite Minesweeper", game->window.x / 2, game->window.y / 2 - 69 / 2, 69, GREEN);
