@@ -108,7 +108,7 @@ Button button(const char *content, const float x, const float y, const float w, 
 #include <stdarg.h>
 #include <string.h>
 
-static void buttons(Button *buttons, float x, float y, float sx, float sy, ElementAnchor a, Color boxc, Color cntc, size_t n, ...) {
+static void vertically_aligned_buttons(Button *buttons, float x, float y, float sx, float sy, float spacing, ElementAnchor a, Color boxc, Color cntc, size_t n, ...) {
 	va_list va;
 
 	va_start(va, n);
@@ -118,7 +118,7 @@ static void buttons(Button *buttons, float x, float y, float sx, float sy, Eleme
 		button_action_t button_action = (button_action_t)va_arg(va, button_action_t);
 		buttons[i] = button(
 			content,
-			x, y + ((sy + 10) * i),
+			x, y + ((sy + spacing) * i),
 			sx, sy, a, boxc, cntc, cntc, boxc,
 			button_action
 		);
@@ -140,8 +140,8 @@ void game_main_menu(Game *game) {
 
 	size_t nb = 2;
 	Button menu_buttons[nb];
-	buttons(menu_buttons, game->window.x / 2, game->window.y / 2,
-		game->window.x * .2f, game->window.y * .05f,
+	vertically_aligned_buttons(menu_buttons, game->window.x / 2, game->window.y / 2,
+		game->window.x * .2f, game->window.y * .05f, 10.f,
 		TOP_CENTER, GRAY, GREEN,
 		nb, "Play", play_button_action, "Quit", quit_button_action
 	);
