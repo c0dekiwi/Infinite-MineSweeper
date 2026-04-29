@@ -83,7 +83,7 @@ void game_control_gameplay(Game *game, float delta_time) {
 	cell_x        = (int32_t)(game->mouse_pos.x - chunk_world_x) / (int32_t)(game->cellview_size * game->camera.zoom);
 	cell_y        = (int32_t)(game->mouse_pos.y - chunk_world_y) / (int32_t)(game->cellview_size * game->camera.zoom);
 
-	// In testing, with the zoom, cell_x or cell_y would sometimes be 1 too much. Probably because of floating point error ?
+	// In testing, with the zoom, cell_x or cell_y would sometimes be out of bounds by 1. Probably because of floating point error ?
 	// I'm handling the case here by offsetting the chunk coordinates as needed and clamping the x & y of the cell in the correct range
 	// I don't know that this takes care of the issue, but I haven't seen an out of bounds access since. (I have asserts all over the code for that)
 	chunk_index_x = chunk_index_x + (cell_x < 0) * -1 + (cell_x >= CHUNK_SIZE);

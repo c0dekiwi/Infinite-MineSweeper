@@ -18,6 +18,7 @@ typedef struct Button {
 	Color cnt_color;
 	Color hover_box_color;
 	Color hover_cnt_color;
+	void (*action)(Game*);
 } Button;
 
 #define inrange(n, range_start, range_end) (range_start) <= (n) && (n) <= (range_end)
@@ -29,7 +30,7 @@ static bool button_hover(Button *button, Vector2 mouse_pos) {
 
 static bool button_render(Button *button, Vector2 mouse_pos) {
 	bool hover;
-	
+
 	hover = button_hover(button, mouse_pos);
 	DrawRectangle(
 		button->box.x - button->offset.x,
@@ -47,15 +48,6 @@ static bool button_render(Button *button, Vector2 mouse_pos) {
 	);
 	return hover;
 }
-
-#define BUTTON(button_BOX, button_OFFSET, button_CONTENT, button_BOX_COLOR, button_CNT_COLOR) \
-	(Button) { \
-		.box = (button_BOX), \
-		.offset = (button_OFFSET), \
-		.content = (button_CONTENT), \
-		.box_color = (button_BOX_COLOR), \
-		.cnt_color = (button_CNT_COLOR) \
-	}
 
 #define ANCHOR_TOP(rect)           (0)
 #define ANCHOR_BOTTOM(rect)        ((rect).height)
@@ -88,7 +80,8 @@ typedef enum ElementAnchor {
 	BOTTOM_RIGHT ,
 } ElementAnchor;
 
-Button button(const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color) {
+typedef void (*button_action_t)(Game*);
+Button button(const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color, button_action_t button_action) {
 	Button button = (Button) {
 		.box = (Rectangle) { .x = x, .y = y, .width = w, .height = h },
 		.box_color = box_color,
@@ -96,6 +89,7 @@ Button button(const char *content, const float x, const float y, const float w, 
 		.content = content,
 		.hover_box_color = hover_box_color,
 		.hover_cnt_color = hover_content_color,
+		.action = button_action
 	};
 	switch (anchor) {
 		case TOP_LEFT:      { button.offset = ANCHOR_TOP_LEFT(button.box);       } break;
@@ -111,26 +105,57 @@ Button button(const char *content, const float x, const float y, const float w, 
 	return button;
 }
 
+#include <stdarg.h>
+#include <string.h>
+
+static void buttons(Button *buttons, float x, float y, float sx, float sy, ElementAnchor a, Color boxc, Color cntc, size_t n, ...) {
+	va_list va;
+
+	va_start(va, n);
+
+	for (size_t i = 0; i < n; i++) {
+		const char *content = (char*)va_arg(va, char*);
+		button_action_t button_action = (button_action_t)va_arg(va, button_action_t);
+		buttons[i] = button(
+			content,
+			x, y + ((sy + 10) * i),
+			sx, sy, a, boxc, cntc, cntc, boxc,
+			button_action
+		);
+	}
+
+	va_end(va);
+}
+
+void play_button_action(Game *game) {
+	game->state = GAME_RUNNING;
+}
+
+void quit_button_action(Game *game) {
+	game->state = GAME_QUIT;
+}
+
 void game_main_menu(Game *game) {
 	render_text_centered("Infinite Minesweeper", game->window.x / 2, game->window.y / 2 - 69 / 2, 69, GREEN);
-	// render_text_centered("Press [S] to start", game->window.x / 2, game->window.y / 2 + 20 / 2, 20, WHITE);
 
-	Button play = button("Play", game->window.x / 2, game->window.y / 2                         , 200, 70, TOP_CENTER, GRAY, GREEN, GREEN, GRAY);
-	Button quit = button("Quit", game->window.x / 2, game->window.y / 2 + (play.box.height + 10), 200, 70, TOP_CENTER, GRAY, GREEN, GREEN, GRAY);
+	size_t nb = 2;
+	Button menu_buttons[nb];
+	buttons(menu_buttons, game->window.x / 2, game->window.y / 2,
+		game->window.x * .2f, game->window.y * .05f,
+		TOP_CENTER, GRAY, GREEN,
+		nb, "Play", play_button_action, "Quit", quit_button_action
+	);
 
 	static Button *clicked_button = NULL;
 
-	if (button_render(&play, game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-		clicked_button = &play;
-	if (button_render(&quit, game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-		clicked_button = &quit;
+	for (size_t i = 0; i < nb; i++) {
+		if (button_render(&menu_buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+			clicked_button = &menu_buttons[i];
+	}
 
 	if (IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
-		if (button_hover(clicked_button, game->mouse_pos)) {
-			if      (clicked_button == &play)
-				game->state = GAME_RUNNING;
-			else if (clicked_button == &quit)
-				game->state = GAME_QUIT;
+		if (clicked_button && button_hover(clicked_button, game->mouse_pos)) {
+			clicked_button->action(game);
 		}
 		clicked_button = NULL;
 	}
