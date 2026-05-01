@@ -1,3 +1,6 @@
+# Savefiles
+*.ckims
+
 # Prerequisites
 *.d
 

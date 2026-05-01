@@ -34,6 +34,9 @@ int main(void)
 		game_control_global(&game, dt);
 		game_render_debug_hud(&game, dt);
 
+		if (IsKeyPressed(KEY_F2)) printf("Save %d\n", save(&game, "savefile.ckims"));
+		if (IsKeyPressed(KEY_F3)) printf("Load %d\n", load(&game, "savefile.ckims"));
+
 		EndDrawing();
 	}
 

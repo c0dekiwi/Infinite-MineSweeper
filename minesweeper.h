@@ -86,6 +86,10 @@ bool    cell_reveal_neighbors      (Chunk *chunk, int32_t x, int32_t y);
 Cell    cell_get_neighbor          (Chunk *chunk, int32_t x, int32_t y, int8_t xo, int8_t yo);
 size_t  cell_count_mines           (Chunk *chunk, int32_t x, int32_t y);
 
+// GOTO: save.c
+int save(Game *game, const char *filepath);
+int load(Game *game, const char *filepath);
+
 typedef enum Cell {
 // CellValue 4 bits uint
 	CELL_EMPTY       = 0x00,

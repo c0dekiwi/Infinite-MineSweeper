@@ -127,7 +127,7 @@ void chunk_log(Chunk *chunk) {
 			      (chunk->cells[chunk_index(x, y)] & 0xF) ? (chunk->cells[chunk_index(x, y)] & 0xF) + '0' : ' ');
 		printf("|\n");
 	}
-	for (x = 0; x < CHUNK_SIZE; x++) printf("+--");
+	for (x = 0; x < CHUNK_SIZE; x++) printf("+---");
 	printf("+\n");
 }
 #endif // DEBUG

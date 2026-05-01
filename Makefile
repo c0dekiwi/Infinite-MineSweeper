@@ -26,7 +26,8 @@ SRCS= \
 	game_main_menu.c \
 	chunks.c \
 	chunk.c \
-	cell.c
+	cell.c \
+	save.c
 
 #TODO: link libs for target linux
 ifeq ($(OS),Windows_NT)
