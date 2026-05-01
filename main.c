@@ -1,4 +1,5 @@
 // #define MINESWEEPER_IMPLEMENTATION
+#define MINESWEEPER_GLOBALS
 #include "minesweeper.h"
 
 int main(void)
@@ -10,6 +11,7 @@ int main(void)
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 	InitWindow(game.window.x, game.window.y, "C0deKiwi's infinite minesweeper");
 	SetTargetFPS(120);
+	SetExitKey(KEY_NULL);
 
 	while (!WindowShouldClose() && game.state != GAME_QUIT) {
 		BeginDrawing();
@@ -29,14 +31,15 @@ int main(void)
 			case GAME_MAIN_MENU: {
 				game_main_menu(&game);
 			} break;
+			case GAME_SAVE_MENU: {
+				game_save_menu(&game);
+			} break;
+			case GAME_LOAD_MENU: {
+				game_load_menu(&game);
+			} break;
 			default: break;
 		}
-		game_control_global(&game, dt);
 		game_render_debug_hud(&game, dt);
-
-		if (IsKeyPressed(KEY_F2)) printf("Save %d\n", save(&game, "savefile.ckims"));
-		if (IsKeyPressed(KEY_F3)) printf("Load %d\n", load(&game, "savefile.ckims"));
-
 		EndDrawing();
 	}
 

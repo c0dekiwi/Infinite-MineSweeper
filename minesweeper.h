@@ -41,17 +41,14 @@ typedef struct Chunk     Chunk;
 typedef struct Chunks    Chunks;
 typedef struct Game      Game;
 
-// GOTO: game.c
 void game_init                     (Game *game);
 void game_close                    (Game *game);
 void game_reset                    (Game *game);
 void game_update                   (Game *game, float delta_time);
 
-void game_control_global           (Game *game, float delta_time);
 void game_control_gameplay         (Game *game, float delta_time);
 void game_control_game_lost        (Game *game, float delta_time);
 
-// GOTO: game_render.c
 #ifdef DEBUG
     void game_render_debug_hud     (Game *game, float delta_time);
 #else  // DEBUG
@@ -61,12 +58,12 @@ void game_render_running           (Game *game);
 void game_render_game_lost         (Game *game);
 
 void game_main_menu                (Game *game);
+void game_save_menu                (Game *game);
+void game_load_menu                (Game *game);
 
-// GOTO: chunks.c
 Chunk *chunks_get_chunk            (Chunks *chunks, int32_t x, int32_t y);
 Chunk *chunks_new_chunk            (Chunks *chunks, int32_t x, int32_t y);
 
-// GOTO: chunk.c
 size_t chunk_index                 (int32_t x, int32_t y);
 Chunk *chunk_get_neighbor_by_offset(Chunk *chunk, int8_t xo, int8_t yo);
 void   chunk_init                  (Chunk *chunk, Chunks *chunks, int32_t x, int32_t y);
@@ -79,16 +76,11 @@ void   chunk_numerate_cells        (Chunk *chunk);
     #define chunk_log(...)
 #endif // DEBUG
 
-// GOTO: cell.c
 #define cell_in_chunk_boundaries(x, y) (0 <= (x) && (x) < CHUNK_SIZE && 0 <= (y) && (y) < CHUNK_SIZE)
 bool    cell_reveal                (Chunk *chunk, int32_t x, int32_t y);
 bool    cell_reveal_neighbors      (Chunk *chunk, int32_t x, int32_t y);
 Cell    cell_get_neighbor          (Chunk *chunk, int32_t x, int32_t y, int8_t xo, int8_t yo);
 size_t  cell_count_mines           (Chunk *chunk, int32_t x, int32_t y);
-
-// GOTO: save.c
-int save(Game *game, const char *filepath);
-int load(Game *game, const char *filepath);
 
 typedef enum Cell {
 // CellValue 4 bits uint
@@ -114,7 +106,9 @@ typedef enum GameState {
 	GAME_QUIT,
 	GAME_RUNNING,
 	GAME_LOST,
-	GAME_MAIN_MENU
+	GAME_MAIN_MENU,
+	GAME_SAVE_MENU,
+	GAME_LOAD_MENU
 } GameState;
 
 typedef struct Chunk {
@@ -147,5 +141,53 @@ typedef struct Game {
 	bool      camera_moved;
 	Chunks   *chunks;
 } Game;
+
+
+
+// RENDER
+#define ANCHOR_TOP_LEFT(rect)      ((Vector2) { .x = 0               , .y = 0                 })
+#define ANCHOR_TOP_CENTER(rect)    ((Vector2) { .x = (rect).width / 2, .y = 0                 })
+#define ANCHOR_TOP_RIGHT(rect)     ((Vector2) { .x = (rect).width    , .y = 0                 })
+
+#define ANCHOR_CENTER_LEFT(rect)   ((Vector2) { .x = 0               , .y = (rect).height / 2 })
+#define ANCHOR_CENTER_CENTER(rect) ((Vector2) { .x = (rect).width / 2, .y = (rect).height / 2 })
+#define ANCHOR_CENTER_RIGHT(rect)  ((Vector2) { .x = (rect).width    , .y = (rect).height / 2 })
+
+#define ANCHOR_BOTTOM_LEFT(rect)   ((Vector2) { .x = 0               , .y = (rect).height     })
+#define ANCHOR_BOTTOM_CENTER(rect) ((Vector2) { .x = (rect).width / 2, .y = (rect).height     })
+#define ANCHOR_BOTTOM_RIGHT(rect)  ((Vector2) { .x = (rect).width    , .y = (rect).height     })
+
+#define inrange(n, range_start, range_end) (range_start) <= (n) && (n) <= (range_end)
+
+typedef enum ElementAnchor {
+	TOP_LEFT     ,
+	TOP_CENTER   ,
+	TOP_RIGHT    ,
+	CENTER_LEFT  ,
+	CENTER_CENTER,
+	CENTER_RIGHT ,
+	BOTTOM_LEFT  ,
+	BOTTOM_CENTER,
+	BOTTOM_RIGHT ,
+} ElementAnchor;
+
+typedef void (*button_action_t)(Game*);
+
+typedef struct Button {
+	Rectangle box;
+	Vector2 offset;
+	const char *content;
+	Color box_color;
+	Color cnt_color;
+	Color hover_box_color;
+	Color hover_cnt_color;
+	button_action_t action;
+} Button;
+
+Vector2 anchor_get_offset(ElementAnchor anchor, Rectangle box);
+Button button(const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color, button_action_t button_action);
+void text_render(const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color);
+bool button_hover(Button *button, Vector2 mouse_pos);
+bool button_render(Button *button, Vector2 mouse_pos);
 
 #endif // ___MINESWEEPER_h___

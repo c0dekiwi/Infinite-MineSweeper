@@ -57,13 +57,6 @@ void game_update(Game *game, float delta_time) {
 	game->camera.target.y -= (game->window.y / 2 / game->camera.zoom);
 }
 
-void game_control_global(Game *game, float delta_time) {
-	(void)delta_time;
-
-	if (IsKeyPressed(KEY_M))
-		game->state = GAME_MAIN_MENU;
-}
-
 void game_control_gameplay(Game *game, float delta_time) {
 	(void)delta_time;
 
@@ -120,6 +113,8 @@ void game_control_gameplay(Game *game, float delta_time) {
 			current_chunk->cells[chunk_index(cell_x, cell_y)] ^= CELL_FLAGGED;
 	}
 
+	if (IsKeyPressed(KEY_ESCAPE)) game->state = GAME_MAIN_MENU;
+
 #ifdef DEBUG
 	if (IsKeyPressed(KEY_L))
 		chunk_log(current_chunk);
@@ -136,8 +131,11 @@ void game_control_gameplay(Game *game, float delta_time) {
 void game_control_game_lost(Game *game, float delta_time) {
 	(void)delta_time;
 
-	if (IsKeyPressed(KEY_R))
+	if (IsKeyPressed(KEY_R)) game_reset(game);
+	if (IsKeyPressed(KEY_ESCAPE)) {
 		game_reset(game);
+		game->state = GAME_MAIN_MENU;
+	}
 }
 
 #endif // ___GAME_c___
