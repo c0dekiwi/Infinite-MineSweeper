@@ -21,7 +21,7 @@ static void quit_button(Game *game) {
 void game_main_menu(Game *game) {
 	int32_t title_fontsize = game->window.y * 0.1f;
 	Vector2 title_position = (Vector2) { game->window.x * .5F, game->window.y * .25f };
-	text_render("Infinite Minesweeper", title_position, TOP_CENTER, title_fontsize, GREEN);
+	text_render(game->font, "Infinite Minesweeper", title_position, TOP_CENTER, title_fontsize, GREEN);
 
 	size_t nb = 4;
 	Button buttons[nb];
@@ -33,7 +33,7 @@ void game_main_menu(Game *game) {
 	static Button *clicked_button = NULL;
 
 	for (size_t i = 0; i < nb; i++) {
-		if (button_render(&buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		if (button_render(game->font, &buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 			clicked_button = &buttons[i];
 	}
 

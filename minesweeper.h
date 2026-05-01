@@ -140,6 +140,7 @@ typedef struct Game {
 	Camera2D  camera;
 	bool      camera_moved;
 	Chunks   *chunks;
+	Font      font;
 } Game;
 
 
@@ -186,8 +187,8 @@ typedef struct Button {
 
 Vector2 anchor_get_offset(ElementAnchor anchor, Rectangle box);
 Button button(const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color, button_action_t button_action);
-void text_render(const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color);
+void text_render(Font font, const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color);
 bool button_hover(Button *button, Vector2 mouse_pos);
-bool button_render(Button *button, Vector2 mouse_pos);
+bool button_render(Font font, Button *button, Vector2 mouse_pos);
 
 #endif // ___MINESWEEPER_h___

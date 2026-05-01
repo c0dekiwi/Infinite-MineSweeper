@@ -21,6 +21,8 @@ void game_init(Game *game) {
 	assert(game->chunks != NULL && "game_init: Allocation failed");
 	game->chunks->seed = 9876543210;
 	chunks_new_chunk(game->chunks, 0, 0);
+
+	game->font = LoadFont("./assets/fonts/JetBrainsMono-Bold.ttf");
 }
 
 void game_close(Game *game) {
@@ -33,6 +35,7 @@ void game_close(Game *game) {
 	free(game->chunks->chunks);
 	free(game->chunks);
 	game->chunks = NULL;
+	UnloadFont(game->font);
 }
 
 void game_reset(Game *game) {

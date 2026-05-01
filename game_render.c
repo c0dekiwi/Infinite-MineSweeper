@@ -127,7 +127,6 @@ void game_render_running(Game *game) {
 
 void game_render_game_lost(Game *game) {
 	Rectangle rect;
-	int       text_size;
 
 	game_render_running(game);
 	rect = (Rectangle){
@@ -136,10 +135,8 @@ void game_render_game_lost(Game *game) {
 		.height = game->window.y,
 	};
 	DrawRectangleRec(rect, (Color){ .r = 120, .g = 120, .b = 120, .a = 120 });
-	text_size = MeasureText("Game Over", 69);
-	DrawText("Game Over", game->window.x / 2 - text_size / 2, game->window.y / 2 - 69, 69, RED);
-	text_size = MeasureText("Press [R] to retry", 20);
-	DrawText("Press [R] to retry", game->window.x / 2 - text_size / 2, game->window.y / 2, 20, WHITE);
+	text_render(game->font, "Game Over"         , (Vector2) { game->window.x / 2, game->window.y / 2 }, BOTTOM_CENTER, 69, RED  );
+	text_render(game->font, "Press [R] to retry", (Vector2) { game->window.x / 2, game->window.y / 2 }, TOP_CENTER   , 20, WHITE);
 }
 
 #endif // ___GAME_RENDER_c___

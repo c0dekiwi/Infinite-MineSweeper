@@ -124,7 +124,7 @@ static void cancel_button(Game *game) {
 void game_save_menu(Game *game) {
 	int32_t title_fontsize = game->window.y * 0.1f;
 	Vector2 title_position = (Vector2) { game->window.x * .5F, game->window.y * .25f };
-	text_render("Save Game", title_position, TOP_CENTER, title_fontsize, GREEN);
+	text_render(game->font, "Save Game", title_position, TOP_CENTER, title_fontsize, GREEN);
 
 	size_t nb = 2;
 	Button buttons[nb];
@@ -132,15 +132,15 @@ void game_save_menu(Game *game) {
 	buttons[1] = button("Cancel", game->window.x / 2 - 10, game->window.y / 2 + 120, 250, 80, CENTER_RIGHT, GRAY, GREEN, GREEN, GRAY, cancel_button);
 	static Button *clicked_button = NULL;
 
-	text_render(SaveBuffer, (Vector2) { .x = game->window.x / 2, .y = game->window.y / 2 }, CENTER_CENTER, 100, WHITE);
+	text_render(game->font, SaveBuffer, (Vector2) { .x = game->window.x / 2, .y = game->window.y / 2 }, CENTER_CENTER, 100, WHITE);
 
 	struct timeval t;
 	gettimeofday(&t, NULL);
 	if (t.tv_usec < 500000)
-		text_render("_", (Vector2) { .x = game->window.x / 2 + MeasureText(SaveBuffer, 100) / 2 + 10, .y = game->window.y / 2 }, CENTER_LEFT, 100, WHITE);
+		text_render(game->font, "_", (Vector2) { .x = game->window.x / 2 + MeasureText(SaveBuffer, 100) / 2 + 10, .y = game->window.y / 2 }, CENTER_LEFT, 100, WHITE);
 
 	for (size_t i = 0; i < nb; i++) {
-		if (button_render(&buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		if (button_render(game->font, &buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 			clicked_button = &buttons[i];
 	}
 
@@ -162,7 +162,7 @@ void game_save_menu(Game *game) {
 }
 
 void game_load_menu(Game *game) {
-	text_render("Drop a .ckims save file here", (Vector2){ .x = game->window.x * .5f, .y = game->window.y * .5f }, CENTER_CENTER, 100, GREEN);
+	text_render(game->font, "Drop a .ckims save file here", (Vector2){ .x = game->window.x * .5f, .y = game->window.y * .5f }, CENTER_CENTER, 100, GREEN);
 	if (IsFileDropped()) {
 		FilePathList droppedFiles = LoadDroppedFiles();
 		if (droppedFiles.count == 1 && IsFileExtension(droppedFiles.paths[0], ".ckims"))

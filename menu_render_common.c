@@ -31,11 +31,18 @@ Button button(const char *content, const float x, const float y, const float w, 
 	};
 }
 
-void text_render(const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color) {
+void text_render(Font font, const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color) {
 	Rectangle box = (Rectangle) { .x = pos.x, .y = pos.y, .width = MeasureText(text, font_size), .height = font_size };
 	Vector2 offset = anchor_get_offset(anchor, box);
 
+#ifdef FONT_RENDERING
+	pos.x -= offset.x;
+	pos.y -= offset.y;
+	DrawTextEx(font, text, pos, font_size, font.glyphPadding, color);
+#else
+	(void)font;
 	DrawText(text, pos.x - offset.x, pos.y - offset.y, font_size, color);
+#endif
 }
 
 bool button_hover(Button *button, Vector2 mouse_pos) {
@@ -44,7 +51,7 @@ bool button_hover(Button *button, Vector2 mouse_pos) {
 }
 
 // TODO: Find a better way to control the text alignment within de button
-bool button_render(Button *button, Vector2 mouse_pos) {
+bool button_render(Font font, Button *button, Vector2 mouse_pos) {
 	bool hover;
 
 	hover = button_hover(button, mouse_pos);
@@ -56,7 +63,7 @@ bool button_render(Button *button, Vector2 mouse_pos) {
 		hover ? button->hover_box_color : button->box_color
 	);
 	text_render(
-		button->content,
+		font, button->content,
 		(Vector2) {
 			.x = button->box.x - button->offset.x + button->box.width / 2,
 			.y = button->box.y - button->offset.y + button->box.height / 2

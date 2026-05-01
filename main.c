@@ -5,13 +5,15 @@
 int main(void)
 {
 	Game game = {0};
-	game_init(&game);
+	game.window = (Vector2){WINDOW_WIDTH, WINDOW_HEIGHT};
 
 	SetConfigFlags(FLAG_MSAA_4X_HINT);
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 	InitWindow(game.window.x, game.window.y, "C0deKiwi's infinite minesweeper");
 	SetTargetFPS(120);
 	SetExitKey(KEY_NULL);
+
+	game_init(&game);
 
 	while (!WindowShouldClose() && game.state != GAME_QUIT) {
 		BeginDrawing();
