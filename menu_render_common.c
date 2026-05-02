@@ -31,14 +31,24 @@ Button button(const char *content, const float x, const float y, const float w, 
 	};
 }
 
+Vector2 text_measure(Font font, const char *text, float font_size) {
+#ifdef FONT_RENDERING
+	return MeasureTextEx(font, text, font_size, 0);
+#else
+	(void)font;
+	return (Vector2) { .x = (float) MeasureText(text, font_size), .y = font_size };
+#endif
+}
+
 void text_render(Font font, const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color) {
-	Rectangle box = (Rectangle) { .x = pos.x, .y = pos.y, .width = MeasureText(text, font_size), .height = font_size };
+	Vector2 ts = text_measure(font, text, font_size);
+	Rectangle box = (Rectangle) { .x = pos.x, .y = pos.y, .width = ts.x, .height = ts.y };
 	Vector2 offset = anchor_get_offset(anchor, box);
 
 #ifdef FONT_RENDERING
 	pos.x -= offset.x;
 	pos.y -= offset.y;
-	DrawTextEx(font, text, pos, font_size, font.glyphPadding, color);
+	DrawTextEx(font, text, pos, font_size, 0, color);
 #else
 	(void)font;
 	DrawText(text, pos.x - offset.x, pos.y - offset.y, font_size, color);

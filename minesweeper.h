@@ -2,6 +2,7 @@
 #define ___MINESWEEPER_h___
 
 // #define DEBUG
+#define FONT_RENDERING
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -185,10 +186,11 @@ typedef struct Button {
 	button_action_t action;
 } Button;
 
-Vector2 anchor_get_offset(ElementAnchor anchor, Rectangle box);
-Button button(const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color, button_action_t button_action);
-void text_render(Font font, const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color);
-bool button_hover(Button *button, Vector2 mouse_pos);
-bool button_render(Font font, Button *button, Vector2 mouse_pos);
+Vector2 anchor_get_offset (ElementAnchor anchor, Rectangle box);
+Button  button            (const char *content, const float x, const float y, const float w, const float h, ElementAnchor anchor, const Color box_color, const Color content_color, const Color hover_box_color, const Color hover_content_color, button_action_t button_action);
+Vector2 text_measure      (Font font, const char *text, float font_size);
+void    text_render       (Font font, const char *text, Vector2 pos, ElementAnchor anchor, float font_size, Color color);
+bool    button_hover      (Button *button, Vector2 mouse_pos);
+bool    button_render     (Font font, Button *button, Vector2 mouse_pos);
 
 #endif // ___MINESWEEPER_h___

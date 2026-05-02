@@ -25,10 +25,10 @@ void game_main_menu(Game *game) {
 
 	size_t nb = 4;
 	Button buttons[nb];
-	buttons[0] = button("Play", game->window.x * .5f    , game->window.y * .5f                         , game->window.x * .35f      , game->window.y * .08f, CENTER_CENTER, GRAY, GREEN, GREEN, GRAY, play_button);
+	buttons[0] = button("Play", game->window.x * .5f    , game->window.y * .5f                         , game->window.x * .35f          , game->window.y * .08f, CENTER_CENTER, GRAY, GREEN, GREEN, GRAY, play_button);
 	buttons[1] = button("Load", game->window.x * .5f - 5, buttons[0].box.y + buttons[0].box.height + 10, game->window.x * .35f * .5f - 5, game->window.y * .08f, CENTER_RIGHT , GRAY, GREEN, GREEN, GRAY, load_button);
 	buttons[2] = button("Save", game->window.x * .5f + 5, buttons[0].box.y + buttons[0].box.height + 10, game->window.x * .35f * .5f - 5, game->window.y * .08f, CENTER_LEFT  , GRAY, GREEN, GREEN, GRAY, save_button);
-	buttons[3] = button("Quit", game->window.x * .5f    , buttons[2].box.y + buttons[2].box.height + 10, game->window.x * .35f      , game->window.y * .08f, CENTER_CENTER, GRAY, GREEN, GREEN, GRAY, quit_button);
+	buttons[3] = button("Quit", game->window.x * .5f    , buttons[2].box.y + buttons[2].box.height + 10, game->window.x * .35f          , game->window.y * .08f, CENTER_CENTER, GRAY, GREEN, GREEN, GRAY, quit_button);
 
 	static Button *clicked_button = NULL;
 

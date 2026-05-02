@@ -8,7 +8,7 @@ APP_ICON=
 APP_INFO_RELEASE=
 APP_INFO_DEBUG=
 
-CFLAGS=-Wall -Wextra -std=c11
+CFLAGS=-Wall -Wextra -Werror -std=c11
 RFLAGS=$(CFLAGS) -O3
 DFLAGS=$(CFLAGS) -ggdb -D DEBUG
 

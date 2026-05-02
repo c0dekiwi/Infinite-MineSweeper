@@ -137,7 +137,7 @@ void game_save_menu(Game *game) {
 	struct timeval t;
 	gettimeofday(&t, NULL);
 	if (t.tv_usec < 500000)
-		text_render(game->font, "_", (Vector2) { .x = game->window.x / 2 + MeasureText(SaveBuffer, 100) / 2 + 10, .y = game->window.y / 2 }, CENTER_LEFT, 100, WHITE);
+		text_render(game->font, "_", (Vector2) { .x = game->window.x / 2 + text_measure(game->font, SaveBuffer, 100).x / 2 + 10, .y = game->window.y / 2 }, CENTER_LEFT, 100, WHITE);
 
 	for (size_t i = 0; i < nb; i++) {
 		if (button_render(game->font, &buttons[i], game->mouse_pos) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))

@@ -28,12 +28,14 @@ void game_render_debug_hud(Game *game, float delta_time) {
 		chunk_index_x, chunk_index_y, chunk_world_x, chunk_world_y, cell_x, cell_y, game->camera.zoom, delta_time
 	);
 
-	DrawRectangle(0, 0, MeasureText(buf, 42) + 20, 62, (Color){ .a = 180, .r = 255, .g = 55, .b = 41 });
-	DrawText(buf, 10, 10, 42, WHITE);
+	Vector2 tsize = text_measure(game->font, buf, game->window.y * .02f);
+	DrawRectangle(0, 0, tsize.x + 20, tsize.y + 20, (Color){ .a = 180, .r = 255, .g = 55, .b = 41 });
+	text_render(game->font, buf, (Vector2){ 10, 10 }, TOP_LEFT, game->window.y * .02f, WHITE);
 }
 #endif // DEBUG
 
 static void game_render_cell(Cell cell, int32_t screen_x, int32_t screen_y, int32_t size) {
+	char cell_num[2];
 
 	if (!(cell & CELL_REVEALED))
 	{
@@ -51,14 +53,14 @@ static void game_render_cell(Cell cell, int32_t screen_x, int32_t screen_y, int3
 			);
 		}
 		else if ((cell & 0xF) != CELL_EMPTY) {
-			char cell_num[2] = {0};
 			cell_num[0] = (int)(cell & 0xF) + '0';
-			int text_size = MeasureText(cell_num, size);
-			DrawText(
-				cell_num,
-				screen_x + size / 2 - text_size / 2,
-				screen_y + 2, // That +2's weird but the text looks better centered vertically in the cell with it
-				size, WHITE
+			cell_num[1] = '\0';
+			text_render(
+				GetFontDefault(), cell_num,
+				(Vector2) {
+					.x = screen_x + size / 2,
+					.y = screen_y + size / 2 + 2 // That +2's weird but the text looks better centered vertically in the cell with it
+				}, CENTER_CENTER, size, WHITE
 			);
 		}
 	}

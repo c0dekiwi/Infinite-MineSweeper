@@ -2,6 +2,8 @@
 #define MINESWEEPER_GLOBALS
 #include "minesweeper.h"
 
+// TODO: introduire une limite de reach pour décourvrir les cases
+
 int main(void)
 {
 	Game game = {0};
