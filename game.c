@@ -38,10 +38,10 @@ void game_close(Game *game) {
 	UnloadFont(game->font);
 }
 
-void game_reset(Game *game) {
+void game_reset(Game *game, GameState state) {
 	game_close(game);
 	game_init(game);
-	game->state = GAME_RUNNING;
+	game->state = state;
 }
 
 void game_update(Game *game, float delta_time) {
@@ -122,7 +122,7 @@ void game_control_gameplay(Game *game, float delta_time) {
 	if (IsKeyPressed(KEY_L))
 		chunk_log(current_chunk);
 	if (IsKeyPressed(KEY_R))
-		game_reset(game);
+		game_reset(game, GAME_RUNNING);
 	if (IsKeyPressed(KEY_B))
 		chunk_reset(current_chunk);
 	if (IsKeyPressed(KEY_N)) {
@@ -134,11 +134,8 @@ void game_control_gameplay(Game *game, float delta_time) {
 void game_control_game_lost(Game *game, float delta_time) {
 	(void)delta_time;
 
-	if (IsKeyPressed(KEY_R)) game_reset(game);
-	if (IsKeyPressed(KEY_ESCAPE)) {
-		game_reset(game);
-		game->state = GAME_MAIN_MENU;
-	}
+	if (IsKeyPressed(KEY_R)) game_reset(game, GAME_RUNNING);
+	if (IsKeyPressed(KEY_ESCAPE)) game_reset(game, GAME_MAIN_MENU);
 }
 
 #endif // ___GAME_c___

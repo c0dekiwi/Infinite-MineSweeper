@@ -44,7 +44,7 @@ typedef struct Game      Game;
 
 void game_init                     (Game *game);
 void game_close                    (Game *game);
-void game_reset                    (Game *game);
+void game_reset                    (Game *game, GameState state);
 void game_update                   (Game *game, float delta_time);
 
 void game_control_gameplay         (Game *game, float delta_time);
