@@ -19,7 +19,7 @@ void game_init(Game *game) {
 
 	game->chunks = calloc(1, sizeof(*game->chunks));
 	assert(game->chunks != NULL && "game_init: Allocation failed");
-	game->chunks->seed = 5635654515;
+	game->chunks->seed = 9876543210;
 	chunks_new_chunk(game->chunks, 0, 0);
 
 	game->font = LoadFontEx("./assets/fonts/JuliaMono-Bold.ttf", 150, NULL, 0);
