@@ -42,7 +42,7 @@ void chunk_init(Chunk *chunk, Chunks *chunks, int32_t x, int32_t y) {
 void chunk_reset(Chunk *chunk) {
 	if (!chunk) return;
 
-	chunk->win                  = false;
+	chunk->state                = CHUNK_ALIVE;
 	chunk->enumerated           = false;
 	chunk->cells_revealed_count = 0;
 	memset(chunk->cells, 0, sizeof(*chunk->cells) * CHUNK_SIZE*CHUNK_SIZE);
@@ -109,8 +109,8 @@ void chunk_log(Chunk *chunk) {
 
 	if (!chunk) return;
 
-	printf("Chunk info: [%d,%d], game won ? %s, mines count: %d, cells revealed count: %d, Chunks grid [0x%p]\n", chunk->x, chunk->y, chunk->win ? "true" : "false", chunk->mines_count, chunk->cells_revealed_count, chunk->grid);
-	printf("Neighbors:\n");
+	printf("[Chunk] Info: [%d,%d]\n[Chunk] State %d\n[Chunk] Mines count: %d\n[Chunk] Cells revealed: %d\n[Chunk] Grid [0x%p]\n", chunk->x, chunk->y, chunk->state, chunk->mines_count, chunk->cells_revealed_count, chunk->grid);
+	printf("[Chunk] Neighbors:\n");
 	for (x = 0; x <= 8; x++) {
 		if (chunk->neighbors[x])
 			printf("  %p[ % 3d , % 3d ]\n", chunk->neighbors[x], chunk->neighbors[x]->x, chunk->neighbors[x]->y);

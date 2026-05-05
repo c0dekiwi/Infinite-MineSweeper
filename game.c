@@ -106,7 +106,8 @@ void game_control_gameplay(Game *game, float delta_time) {
 				if ((current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_REVEALED && cell_reveal_neighbors(current_chunk, cell_x, cell_y)) ||
 				    (!(current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_REVEALED) && cell_reveal(current_chunk, cell_x, cell_y)))
 					game->state = GAME_LOST;
-				current_chunk->win = current_chunk->cells_revealed_count == CHUNK_SIZE*CHUNK_SIZE - current_chunk->mines_count;
+				if (current_chunk->cells_revealed_count == CHUNK_SIZE*CHUNK_SIZE - current_chunk->mines_count)
+					current_chunk->state = CHUNK_COMPLETE;
 			}
 		}
 	}

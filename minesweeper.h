@@ -36,7 +36,8 @@
 
 #define CHUNK_SIZE 8
 
-typedef enum   Cell      Cell;
+typedef        uint8_t   Cell;
+typedef enum   CellState CellState;
 typedef enum   GameState GameState;
 typedef struct Chunk     Chunk;
 typedef struct Chunks    Chunks;
@@ -83,7 +84,7 @@ bool    cell_reveal_neighbors      (Chunk *chunk, int32_t x, int32_t y);
 Cell    cell_get_neighbor          (Chunk *chunk, int32_t x, int32_t y, int8_t xo, int8_t yo);
 size_t  cell_count_mines           (Chunk *chunk, int32_t x, int32_t y);
 
-typedef enum Cell {
+typedef enum CellState {
 // CellValue 4 bits uint
 	CELL_EMPTY       = 0x00,
 	CELL_1           = 0x01,
@@ -101,7 +102,13 @@ typedef enum Cell {
 	CELL_REVEALED    = 0x20,
 	CELL_FLAGGED     = 0x40,
 	CELL_UNREACHABLE = 0x80, // TODO: Make this REACHABLE flag for cells that are reachable from the revealed space. 0 will then become a valid error return to replace what I used UNREACHABLE for.
-} Cell;
+} CellState;
+
+typedef enum ChunkState {
+	CHUNK_DEAD,
+	CHUNK_ALIVE,
+	CHUNK_COMPLETE
+} ChunkState;
 
 typedef enum GameState {
 	GAME_QUIT,
@@ -113,15 +120,15 @@ typedef enum GameState {
 } GameState;
 
 typedef struct Chunk {
-	int32_t  y;
-	int32_t  x;
-	uint16_t mines_count;
-	uint16_t cells_revealed_count;
-	bool     win;
-	bool     enumerated;
-	Chunks  *grid;
-	Chunk   *neighbors[9]; // [0] is self
-	Cell     cells[CHUNK_SIZE*CHUNK_SIZE];
+	int32_t    y;
+	int32_t    x;
+	uint16_t   mines_count;
+	uint16_t   cells_revealed_count;
+	ChunkState state;
+	bool       enumerated;
+	Chunks    *grid;
+	Chunk     *neighbors[9]; // [0] is self
+	Cell       cells[CHUNK_SIZE*CHUNK_SIZE];
 } Chunk;
 
 // TODO: Create a hash table to store the chunks
