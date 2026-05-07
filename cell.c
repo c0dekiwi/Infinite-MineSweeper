@@ -39,27 +39,22 @@ struct CellRevealQ {
 	struct CellRevealQ *next;
 };
 
-static bool cellreveal_queue_push(struct CellRevealQ **last, Chunk *chunk, int32_t x, int32_t y) {
+static bool cellreveal_queue_push(struct CellRevealQ **last, Chunk *chunk, int32_t x, int32_t y, uint8_t xo, uint8_t yo) {
 	struct CellRevealQ *q;
+	Chunk *c;
 
 	if (!last) return false;
 
+	c = chunk_get_neighbor_by_offset(chunk, xo, yo);
+	assert(c && ERROR_MESSAGE("No neighbor"));
+	if (c->state != CHUNK_ALIVE) return true;
+
 	q = malloc(sizeof(*q));
 	if (!q) return false;
-	if (!cell_in_chunk_boundaries(x, y)) {
-		q->chunk = chunk_get_neighbor_by_offset(chunk, (x < 0) * -1 + (x >= CHUNK_SIZE), (y < 0) * -1 + (y >= CHUNK_SIZE));
-		q->x     = (x + CHUNK_SIZE) % CHUNK_SIZE;
-		q->y     = (y + CHUNK_SIZE) % CHUNK_SIZE;
-		assert(q->chunk && ERROR_MESSAGE("No neighbor"));
-		if (q->chunk->state != CHUNK_ALIVE) {
-			free(q);
-			return true;
-		}
-	} else {
-		q->chunk = chunk;
-		q->x     = x;
-		q->y     = y;
-	}
+
+	q->chunk = c;
+	q->x     = (x + xo + CHUNK_SIZE) % CHUNK_SIZE;
+	q->y     = (y + yo + CHUNK_SIZE) % CHUNK_SIZE;
 	q->next  = NULL;
 	assert(cell_in_chunk_boundaries(q->x, q->y) && ERROR_MESSAGE("How tf ?!?!!"));
 
@@ -95,7 +90,7 @@ bool cell_reveal(Chunk *chunk, int32_t x, int32_t y) {
 	if (!chunk || chunk->state != CHUNK_ALIVE) return false;
 
 	Qfirst = NULL;
-	cellreveal_queue_push(&Qfirst, chunk, x, y);
+	cellreveal_queue_push(&Qfirst, chunk, x, y, 0, 0);
 	Qlast = Qfirst;
 	retval = false;
 
@@ -126,7 +121,7 @@ bool cell_reveal(Chunk *chunk, int32_t x, int32_t y) {
 					if (!(neighbor_cell & CELL_QUEUED)
 					&&  !(neighbor_cell & CELL_REVEALED)
 					&&  !(neighbor_cell & CELL_FLAGGED)) {
-						if (!cellreveal_queue_push(&Qlast, Qfirst->chunk, Qfirst->x + xo, Qfirst->y + yo)) {
+						if (!cellreveal_queue_push(&Qlast, Qfirst->chunk, Qfirst->x, Qfirst->y, xo, yo)) {
 							TraceLog(LOG_ERROR, "[ALERT] /!\\ ALERT MALLOC FAILED WE'RE ALL GONNA DIE!!!!!!!!!! /!\\\n");
 							assert(false && "[ALERT] /!\\ ALERT MALLOC FAILED WE'RE ALL GONNA DIE!!!!!!!!!! /!\\\n");
 						}
