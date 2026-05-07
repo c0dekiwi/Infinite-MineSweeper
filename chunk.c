@@ -26,6 +26,7 @@ void chunk_init(Chunk *chunk, Chunks *chunks, int32_t x, int32_t y) {
 	chunk->y            = y;
 	chunk->grid         = chunks;
 	chunk->neighbors[0] = chunk;
+	chunk->state        = CHUNK_ALIVE;
 	for (yo = -1; yo <= 1; yo++) {
 		for(xo = -1; xo <= 1; xo++) {
 			if (xo || yo) {
@@ -50,6 +51,37 @@ void chunk_reset(Chunk *chunk) {
 	for (int8_t i = 1; i <= 8; i++)
 		if (chunk->neighbors[i] && chunk->neighbors[i]->enumerated)
 			chunk_numerate_cells(chunk->neighbors[i]);
+}
+
+bool chunk_reveal_cell(Chunk* chunk, uint32_t x, uint32_t y) {
+	size_t index = chunk_index(x, y);
+
+	if ((chunk->state != CHUNK_DEAD)
+	&& !(chunk->cells[index] & CELL_FLAGGED)) {
+		if ((chunk->cells[index] & CELL_REVEALED && cell_reveal_neighbors(chunk, x, y)) ||
+		    (!(chunk->cells[index] & CELL_REVEALED) && cell_reveal(chunk, x, y))) {
+			chunk->state = CHUNK_DEAD;
+			return true;
+		}
+	}
+	return false;
+}
+
+void chunk_onclick(Chunk* chunk, MouseButton mouse_button, uint32_t x, uint32_t y) {
+	if (!chunk) return;
+
+	switch (mouse_button)
+	{
+	case MOUSE_BUTTON_LEFT: {
+		chunk_reveal_cell(chunk, x, y);
+	} break;
+	case MOUSE_BUTTON_RIGHT: {
+		if (!(chunk->cells[chunk_index(x, y)] & CELL_REVEALED))
+			chunk->cells[chunk_index(x, y)] ^= CELL_FLAGGED;
+	} break;
+	default:
+		break;
+	}
 }
 
 void chunk_generate_mines(Chunk *chunk) {

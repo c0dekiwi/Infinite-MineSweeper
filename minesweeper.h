@@ -70,6 +70,8 @@ size_t chunk_index                 (int32_t x, int32_t y);
 Chunk *chunk_get_neighbor_by_offset(Chunk *chunk, int8_t xo, int8_t yo);
 void   chunk_init                  (Chunk *chunk, Chunks *chunks, int32_t x, int32_t y);
 void   chunk_reset                 (Chunk *chunk);
+bool   chunk_reveal_cell           (Chunk* chunk, uint32_t x, uint32_t y);
+void   chunk_onclick               (Chunk* chunk, MouseButton mouse_button, uint32_t x, uint32_t y);
 void   chunk_generate_mines        (Chunk *chunk);
 void   chunk_numerate_cells        (Chunk *chunk);
 #ifdef DEBUG

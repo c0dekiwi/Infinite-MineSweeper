@@ -115,6 +115,13 @@ void game_render_chunk(Chunk *chunk, int32_t chunk_size, int32_t cell_size) {
 			1.f, (Color){ color, color, color, 255 }
 		);
 	}
+
+	if (chunk->state != CHUNK_ALIVE) {
+		Color fill = (Color){ .a = 150, .r = 255, .g = 0, .b = 0 };
+		if (chunk->state == CHUNK_COMPLETE)
+			fill = (Color){ .a = 150, .r = 0, .g = 255, .b = 0 };
+		DrawRectangle(chunk_pos.x, chunk_pos.y, chunk_size, chunk_size, fill);
+	}
 }
 
 void game_render_running(Game *game) {

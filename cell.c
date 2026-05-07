@@ -48,9 +48,13 @@ static bool cellreveal_queue_push(struct CellRevealQ **last, Chunk *chunk, int32
 	if (!q) return false;
 	if (!cell_in_chunk_boundaries(x, y)) {
 		q->chunk = chunk_get_neighbor_by_offset(chunk, (x < 0) * -1 + (x >= CHUNK_SIZE), (y < 0) * -1 + (y >= CHUNK_SIZE));
-		assert(chunk && ERROR_MESSAGE("No neighbor"));
 		q->x     = (x + CHUNK_SIZE) % CHUNK_SIZE;
 		q->y     = (y + CHUNK_SIZE) % CHUNK_SIZE;
+		assert(q->chunk && ERROR_MESSAGE("No neighbor"));
+		if (q->chunk->state != CHUNK_ALIVE) {
+			free(q);
+			return true;
+		}
 	} else {
 		q->chunk = chunk;
 		q->x     = x;
@@ -88,7 +92,7 @@ bool cell_reveal(Chunk *chunk, int32_t x, int32_t y) {
 	int8_t yo;
 	bool retval;
 
-	if (!chunk) return false;
+	if (!chunk || chunk->state != CHUNK_ALIVE) return false;
 
 	Qfirst = NULL;
 	cellreveal_queue_push(&Qfirst, chunk, x, y);
@@ -99,11 +103,20 @@ bool cell_reveal(Chunk *chunk, int32_t x, int32_t y) {
 		if (!Qfirst->chunk->enumerated) chunk_numerate_cells(Qfirst->chunk);
 		current_cell = Qfirst->chunk->cells[chunk_index(Qfirst->x, Qfirst->y)];
 
-		if (!(current_cell & CELL_REVEALED))
+		if (!(current_cell & CELL_REVEALED)) {
 			Qfirst->chunk->cells[chunk_index(Qfirst->x, Qfirst->y)] ^= CELL_REVEALED;
+			if (++Qfirst->chunk->cells_revealed_count == CHUNK_SIZE*CHUNK_SIZE - Qfirst->chunk->mines_count) {
+				Qfirst->chunk->state = CHUNK_COMPLETE;
+				for (uint32_t i = 0; i < CHUNK_SIZE*CHUNK_SIZE; i++)
+					if ((Qfirst->chunk->cells[i] & 0xFF) == CELL_MINE)
+						Qfirst->chunk->cells[i] |= CELL_FLAGGED;
+			}
+		}
 
-		if ((current_cell & 0xF) == CELL_MINE)
+		if ((current_cell & 0xF) == CELL_MINE) {
 			retval = true;
+			Qfirst->chunk->state = CHUNK_DEAD;
+		}
 		else if ((current_cell & 0xF) == CELL_EMPTY) {
 			for (yo = -1; yo <= 1; yo++) {
 				for (xo = -1; xo <= 1; xo++) {
@@ -121,7 +134,7 @@ bool cell_reveal(Chunk *chunk, int32_t x, int32_t y) {
 				}
 			}
 		}
-		cellreveal_queue_pop(&Qfirst);
+		do { cellreveal_queue_pop(&Qfirst); } while (Qfirst && Qfirst->chunk->state == CHUNK_DEAD);
 	}
 	return retval;
 }

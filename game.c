@@ -100,22 +100,11 @@ void game_control_gameplay(Game *game, float delta_time) {
 		game->camera.target.x -= mouse_delta.x / game->camera.zoom;
 	}
 
-	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
-		if (current_chunk && !game->camera_moved) {
-			if (!(current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_FLAGGED)) {
-				if ((current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_REVEALED && cell_reveal_neighbors(current_chunk, cell_x, cell_y)) ||
-				    (!(current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_REVEALED) && cell_reveal(current_chunk, cell_x, cell_y)))
-					game->state = GAME_LOST;
-				if (current_chunk->cells_revealed_count == CHUNK_SIZE*CHUNK_SIZE - current_chunk->mines_count)
-					current_chunk->state = CHUNK_COMPLETE;
-			}
-		}
-	}
+	if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && current_chunk && !game->camera_moved)
+		chunk_onclick(current_chunk, MOUSE_BUTTON_LEFT, cell_x, cell_y);
 
-	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-		if (current_chunk && !(current_chunk->cells[chunk_index(cell_x, cell_y)] & CELL_REVEALED))
-			current_chunk->cells[chunk_index(cell_x, cell_y)] ^= CELL_FLAGGED;
-	}
+	if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
+		chunk_onclick(current_chunk, MOUSE_BUTTON_RIGHT, cell_x, cell_y);
 
 	if (IsKeyPressed(KEY_ESCAPE)) game->state = GAME_MAIN_MENU;
 
