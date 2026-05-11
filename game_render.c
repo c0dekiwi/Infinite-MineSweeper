@@ -55,6 +55,7 @@ static void game_render_cell(Cell cell, int32_t screen_x, int32_t screen_y, int3
 		else if ((cell & 0xF) != CELL_EMPTY) {
 			cell_num[0] = (int)(cell & 0xF) + '0';
 			cell_num[1] = '\0';
+#ifndef DEBUG
 			text_render(
 				GetFontDefault(), cell_num,
 				(Vector2) {
@@ -62,6 +63,17 @@ static void game_render_cell(Cell cell, int32_t screen_x, int32_t screen_y, int3
 					.y = screen_y + size / 2 + 2 // That +2's weird but the text looks better centered vertically in the cell with it
 				}, CENTER_CENTER, size, WHITE
 			);
+#else // DEBUG
+			Color ncolor = WHITE;
+			if (!(cell & CELL_REVEALED)) ncolor = GRAY;
+			text_render(
+				GetFontDefault(), cell_num,
+				(Vector2) {
+					.x = screen_x + size / 2,
+					.y = screen_y + size / 2 + 2 // That +2's weird but the text looks better centered vertically in the cell with it
+				}, CENTER_CENTER, size, ncolor
+			);
+#endif // DEBUG
 		}
 	}
 }
